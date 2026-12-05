@@ -9,10 +9,10 @@ permissions:
 jobs:
   verify:
     runs-on: ubuntu-latest
-    env:
-      PUB_CACHE: ${{ runner.temp }}/caros-pub-cache
     steps:
       - uses: actions/checkout@v4
+      - name: Isolate Android Pub cache
+        run: echo "PUB_CACHE=$RUNNER_TEMP/caros-pub-cache" >> "$GITHUB_ENV"
       - uses: subosito/flutter-action@v2
         with:
           channel: stable
