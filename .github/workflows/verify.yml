@@ -9,6 +9,8 @@ permissions:
 jobs:
   verify:
     runs-on: ubuntu-latest
+    env:
+      PUB_CACHE: ${{ runner.temp }}/caros-pub-cache
     steps:
       - uses: actions/checkout@v4
       - uses: subosito/flutter-action@v2
@@ -21,6 +23,8 @@ jobs:
       - run: python3 -m unittest discover -s scripts -p 'test_*.py'
       - run: python3 scripts/configure_phone_audio.py android
       - run: flutter pub get
+      - name: Configure the pinned BLE library Android SDK
+        run: python3 scripts/configure_android_ble.py
       - run: flutter analyze
       - run: flutter test
       - run: flutter build apk --debug
